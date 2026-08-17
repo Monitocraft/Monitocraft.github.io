@@ -1,0 +1,85 @@
+/* ==========================================================================
+   PROJECTS
+   Header centrado + buscador + grid de tarjetas (el estilo de la tarjeta
+   en sí vive en components/project-card.css).
+   ========================================================================== */
+
+.projects__header {
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.projects__label {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-xs);
+}
+
+.projects__heading {
+  margin: 0;
+}
+
+/* --- Buscador --- */
+.projects__search {
+  position: relative;
+  max-width: 420px;
+  margin: 0 auto var(--space-lg);
+}
+
+.projects__search-icon {
+  position: absolute;
+  top: 50%;
+  left: var(--space-sm);
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-muted);
+  pointer-events: none;
+}
+
+.projects__search-input {
+  width: 100%;
+  padding: 0.75rem 1rem 0.75rem 2.75rem;
+  background-color: var(--color-bg-alt);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.projects__search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.projects__search-input:focus {
+  outline: none;
+  border-color: var(--color-primary);
+}
+
+/* --- Grid --- */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.projects__empty {
+  text-align: center;
+  margin-top: var(--space-lg);
+}
+
+/* --- Responsive --- */
+@media (max-width: 900px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 600px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+}

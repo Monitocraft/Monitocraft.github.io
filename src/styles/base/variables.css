@@ -1,0 +1,57 @@
+/* ==========================================================================
+   VARIABLES
+   Toda tu identidad visual vive aquí. Si quieres cambiar el color principal
+   del sitio o la tipografía, este es el único archivo que debes tocar.
+   ========================================================================== */
+
+:root {
+  /* --- Colores: paleta principal ---
+     Cambia estos valores para redefinir todo el esquema de color del sitio */
+  --color-bg: #0d1117;
+  --color-bg-alt: #161b22;
+  --color-text: #e6edf3;
+  --color-text-muted: #8b949e;
+  --color-primary: #58a6ff;
+  --color-primary-hover: #79c0ff;
+  --color-accent: #3fb950;
+  --color-border: #30363d;
+
+  /* --- Tipografía ---
+     font-family con fallback por si la fuente principal no carga */
+  --font-primary: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Fira Code", "Consolas", monospace;
+
+  /* Escala de tamaños de texto */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.25rem;
+  --fs-xl: 1.75rem;
+  --fs-2xl: 2.5rem;
+  --fs-3xl: 3.5rem;
+
+  /* --- Espaciados ---
+     Usa estas variables en vez de valores sueltos (ej: padding: var(--space-md))
+     para mantener consistencia en todo el sitio */
+  --space-xs: 0.5rem;
+  --space-sm: 1rem;
+  --space-md: 1.5rem;
+  --space-lg: 2.5rem;
+  --space-xl: 4rem;
+  --space-2xl: 6rem;
+
+  /* --- Bordes y sombras --- */
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
+
+  /* --- Transiciones ---
+     Un solo valor para que todas las animaciones se sientan consistentes */
+  --transition-fast: 0.2s ease;
+  --transition-base: 0.35s ease;
+
+  /* --- Layout --- */
+  --max-width: 1100px;
+  --navbar-height: 70px;
+}

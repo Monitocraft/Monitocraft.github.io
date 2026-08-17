@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrew Acosta | Projects</title>
+  <meta name="description" content="Projects by Andrew Acosta." />
+
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="icon" href="./src/assets/icons/favicon.svg" type="image/svg+xml" />
+</head>
+<body data-page="projects">
+
+  <header id="navbar" class="navbar">
+    <nav class="navbar__container">
+      <a href="./index.html" class="navbar__logo">Monitocraft<span class="text-primary"></span></a>
+
+      <ul class="navbar__links">
+        <li><a href="./index.html" class="navbar__link" data-nav="home">Home</a></li>
+        <li><a href="./about.html" class="navbar__link" data-nav="about">About</a></li>
+        <li><a href="./skills.html" class="navbar__link" data-nav="skills">Skills</a></li>
+        <li><a href="./projects.html" class="navbar__link" data-nav="projects">Projects</a></li>
+        <li><a href="./contact.html" class="navbar__link" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ==========================================================================
+         SECCIÓN: PROJECTS
+         ========================================================================== -->
+    <section class="section section--projects">
+      <div class="section__container">
+
+        <div class="projects__header" data-animate>
+          <p class="projects__label">MY <span class="text-primary">WORK</span></p>
+          <h2 class="projects__heading">Projects</h2>
+        </div>
+
+        <!-- ===== Buscador ===== -->
+        <div class="projects__search" data-animate>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="projects__search-icon">
+            <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+          </svg>
+          <input
+            type="text"
+            id="projects-search"
+            class="projects__search-input"
+            placeholder="Search by name, language or keyword..."
+            aria-label="Search projects"
+          />
+        </div>
+
+        <!-- ==========================================================================
+             GRID DE PROYECTOS (manual)
+             Para agregar un proyecto nuevo: copia UN <li class="project-card">
+             completo (incluyendo el <a> de adentro), pégalo antes de </ul>,
+             y cambia estos 5 valores:
+               1. href                -> link al repositorio en GitHub
+               2. data-name           -> nombre del repo en minúsculas (usado por el buscador)
+               3. data-description    -> descripción en minúsculas (usado por el buscador)
+               4. data-language       -> lenguaje principal en minúsculas (usado por el buscador)
+               5. El texto visible: nombre, badge de lenguaje y descripción
+             ========================================================================== -->
+        <ul id="projects-grid" class="projects__grid">
+
+          <li class="project-card" data-name="recetify" data-description="recipe website with full user and admin navigation cycle" data-language="php">
+            <a href="https://github.com/Monitocraft/recetify" target="_blank" rel="noopener noreferrer" class="project-card__link">
+              <div class="project-card__header">
+                <h3 class="project-card__name">Recetify</h3>
+                <span class="project-card__language">PHP</span>
+              </div>
+              <p class="project-card__description">
+                Recipe website built with Yii2 and MySQL, where content is
+                created and consumed by users, with a complete navigation
+                and administration cycle.
+              </p>
+              <div class="project-card__footer">
+                <span class="project-card__cta">View on GitHub &rarr;</span>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card" data-name="ocelot toolbox" data-description="android app with downloadable general purpose tools" data-language="dart">
+            <a href="https://github.com/Monitocraft/ocelot_toolbox" target="_blank" rel="noopener noreferrer" class="project-card__link">
+              <div class="project-card__header">
+                <h3 class="project-card__name">Ocelot Toolbox</h3>
+                <span class="project-card__language">Dart</span>
+              </div>
+              <p class="project-card__description">
+                Android app built with Flutter and Dart: a module of
+                downloadable general-purpose tools, with account creation
+                and cloud storage backed by a Symfony API.
+              </p>
+              <div class="project-card__footer">
+                <span class="project-card__cta">View on GitHub &rarr;</span>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card" data-name="api ocelot toolbox" data-description="api and mysql database connection for ocelot toolbox" data-language="php">
+            <a href="https://github.com/GZ-GROUP/api_ocelot_toolbox" target="_blank" rel="noopener noreferrer" class="project-card__link">
+              <div class="project-card__header">
+                <h3 class="project-card__name">API Ocelot Toolbox</h3>
+                <span class="project-card__language">PHP</span>
+              </div>
+              <p class="project-card__description">
+                API and MySQL database connection for Ocelot Toolbox, also
+                containing the JavaScript modules for each tool.
+              </p>
+              <div class="project-card__footer">
+                <span class="project-card__cta">View on GitHub &rarr;</span>
+              </div>
+            </a>
+          </li>
+
+          <li class="project-card" data-name="web app scalability heuristics" data-description="university research article results shown dynamically" data-language="php">
+            <a href="https://github.com/GZ-GROUP/web-app-scalability-heuristics" target="_blank" rel="noopener noreferrer" class="project-card__link">
+              <div class="project-card__header">
+                <h3 class="project-card__name">Web App Scalability Heuristics</h3>
+                <span class="project-card__language">PHP</span>
+              </div>
+              <p class="project-card__description">
+                Website showcasing the results of an original research
+                article for a university course, displayed dynamically.
+                Built with plain PHP, HTML, CSS and JavaScript, no framework.
+              </p>
+              <div class="project-card__footer">
+                <span class="project-card__cta">View on GitHub &rarr;</span>
+              </div>
+            </a>
+          </li>
+
+          <!-- ===== PLANTILLA: copia desde aquí ===== -->
+          <!--
+          <li class="project-card" data-name="" data-description="" data-language="">
+            <a href="https://github.com/Monitocraft/" target="_blank" rel="noopener noreferrer" class="project-card__link">
+              <div class="project-card__header">
+                <h3 class="project-card__name"></h3>
+                <span class="project-card__language"></span>
+              </div>
+              <p class="project-card__description"></p>
+              <div class="project-card__footer">
+                <span class="project-card__cta">View on GitHub &rarr;</span>
+              </div>
+            </a>
+          </li>
+          -->
+          <!-- ===== hasta aquí ===== -->
+
+        </ul>
+
+        <!-- ===== Estado vacío del buscador (lo controla search-filter.js) ===== -->
+        <p id="projects-empty" class="projects__empty" hidden>No projects match your search.</p>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Andrew Acosta.</p>
+  </footer>
+
+  <script type="module" src="./src/scripts/main.js"></script>
+</body>
+</html>

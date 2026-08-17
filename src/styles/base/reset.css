@@ -1,0 +1,60 @@
+/* ==========================================================================
+   RESET
+   Normaliza los estilos por defecto de cada navegador para que el sitio
+   se vea igual en todos lados. No se toca casi nunca.
+   ========================================================================== */
+
+/* Box-sizing consistente en todo el documento */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Evita que imágenes y videos se desborden de su contenedor */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+/* Hereda tipografía en inputs/botones en vez de usar la del sistema */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+/* Quita el subrayado y color azul por defecto de los links */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Quita los bullets por defecto de las listas */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Scroll suave nativo (respaldo del JS de navegación) */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Altura completa para body y el contenedor raíz */
+html,
+body {
+  height: 100%;
+}
+
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}

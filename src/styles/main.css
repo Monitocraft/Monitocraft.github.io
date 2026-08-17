@@ -1,0 +1,27 @@
+/* ==========================================================================
+   MAIN
+   Punto de entrada de todos los estilos. Este es el único archivo CSS
+   que se enlaza en el <head> del HTML. El orden de los @import importa:
+   1. Base (reset, variables, tipografía)
+   2. Componentes (piezas reutilizables: navbar, botones, tarjetas)
+   3. Secciones (estilos específicos de cada sección de la página)
+   ========================================================================== */
+
+/* --- Base --- */
+@import url("./base/reset.css");
+@import url("./base/variables.css");
+@import url("./base/typography.css");
+@import url("./base/layout.css");
+@import url("./base/animations.css");
+
+/* --- Componentes --- */
+@import url("./components/navbar.css");
+@import url("./components/buttons.css");
+@import url("./components/project-card.css");
+
+/* --- Secciones --- */
+@import url("./sections/home.css");
+@import url("./sections/about.css");
+@import url("./sections/skills.css");
+@import url("./sections/projects.css");
+@import url("./sections/contact.css");

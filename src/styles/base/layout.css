@@ -1,0 +1,16 @@
+/* ==========================================================================
+   LAYOUT
+   Reglas genéricas de .section y .section__container, usadas por TODAS
+   las secciones (home, about, skills, projects, contact). El padding y
+   max-width se definen aquí una sola vez.
+   ========================================================================== */
+
+.section {
+  padding: var(--space-2xl) var(--space-md);
+  scroll-margin-top: var(--navbar-height);
+}
+
+.section__container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+}

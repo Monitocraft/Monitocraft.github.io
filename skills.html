@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrew Acosta | Skills</title>
+  <meta name="description" content="Technical skills and tools used by Andrew Acosta." />
+
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="icon" href="./src/assets/icons/favicon.svg" type="image/svg+xml" />
+</head>
+<body data-page="skills">
+
+  <header id="navbar" class="navbar">
+    <nav class="navbar__container">
+      <a href="./index.html" class="navbar__logo">Monitocraft<span class="text-primary"></span></a>
+
+      <ul class="navbar__links">
+        <li><a href="./index.html" class="navbar__link" data-nav="home">Home</a></li>
+        <li><a href="./about.html" class="navbar__link" data-nav="about">About</a></li>
+        <li><a href="./skills.html" class="navbar__link" data-nav="skills">Skills</a></li>
+        <li><a href="./projects.html" class="navbar__link" data-nav="projects">Projects</a></li>
+        <li><a href="./contact.html" class="navbar__link" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ==========================================================================
+         SECCIÓN: SKILLS
+         ========================================================================== -->
+    <section class="section section--skills">
+      <div class="section__container">
+
+        <div class="skills__header" data-animate>
+          <p class="skills__label">MY <span class="text-primary">TALENT</span></p>
+          <h2 class="skills__heading">Professional Skills</h2>
+        </div>
+
+        <!-- ===== Grid de skills ===== -->
+        <!-- Para agregar una skill nueva: copia un <li> y cambia el ícono (img src) y el nombre -->
+        <ul class="skills__grid">
+
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="" class="skill-card__icon" />
+            <span>HTML</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="" class="skill-card__icon" />
+            <span>CSS</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="" class="skill-card__icon" />
+            <span>JavaScript</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="" class="skill-card__icon" />
+            <span>PHP</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="" class="skill-card__icon" />
+            <span>Java</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="" class="skill-card__icon" />
+            <span>C++</span>
+          </li>
+
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/csharp/csharp-original.svg" alt="" class="skill-card__icon" />
+            <span>C#</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/dart/dart-original.svg" alt="" class="skill-card__icon" />
+            <span>Dart</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/flutter/flutter-original.svg" alt="" class="skill-card__icon" />
+            <span>Flutter</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/symfony/symfony-original.svg" alt="" class="skill-card__icon" />
+            <span>Symfony</span>
+          </li>
+          <li class="skill-card">
+            <!-- Yii2 no tiene ícono en Devicon: usamos el ícono genérico de "framework" -->
+            <svg class="skill-card__icon skill-card__icon--fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m8 3-5 9 5 9M16 3l5 9-5 9M12 3 9 21"/></svg>
+            <span>Yii2</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="" class="skill-card__icon" />
+            <span>MySQL</span>
+          </li>
+
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="" class="skill-card__icon" />
+            <span>Docker</span>
+          </li>
+          <li class="skill-card">
+            <!-- Dokploy no tiene ícono en Devicon: usamos el ícono genérico de "deploy" -->
+            <svg class="skill-card__icon skill-card__icon--fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            <span>Dokploy</span>
+          </li>
+          <li class="skill-card">
+            <!-- XAMPP no tiene ícono en Devicon: usamos el ícono genérico de "servidor" -->
+            <svg class="skill-card__icon skill-card__icon--fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="4" width="20" height="6" rx="1"/><rect x="2" y="14" width="20" height="6" rx="1"/><path d="M6 7h.01M6 17h.01"/></svg>
+            <span>XAMPP</span>
+          </li>
+          <li class="skill-card">
+            <!-- Cloudflare Tunnel no tiene ícono en Devicon: usamos el ícono genérico de "nube" -->
+            <svg class="skill-card__icon skill-card__icon--fallback" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17.5 19a4.5 4.5 0 0 0 0-9 6 6 0 0 0-11.4-1.5A4 4 0 0 0 6.5 19h11Z"/></svg>
+            <span>Cloudflare Tunnel</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vscode/vscode-original.svg" alt="" class="skill-card__icon" />
+            <span>VS Code</span>
+          </li>
+          <li class="skill-card">
+            <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/figma/figma-original.svg" alt="" class="skill-card__icon" />
+            <span>Figma</span>
+          </li>
+
+        </ul>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Andrew Acosta.</p>
+  </footer>
+
+  <script type="module" src="./src/scripts/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrew Acosta | About</title>
+  <meta name="description" content="About Andrew Acosta, Software Development and Management student." />
+
+  <link rel="stylesheet" href="./src/styles/main.css" />
+  <link rel="icon" href="./src/assets/icons/favicon.svg" type="image/svg+xml" />
+</head>
+<body data-page="about">
+
+  <header id="navbar" class="navbar">
+    <nav class="navbar__container">
+      <a href="./index.html" class="navbar__logo">Monitocraft<span class="text-primary"></span></a>
+
+      <ul class="navbar__links">
+        <li><a href="./index.html" class="navbar__link" data-nav="home">Home</a></li>
+        <li><a href="./about.html" class="navbar__link" data-nav="about">About</a></li>
+        <li><a href="./skills.html" class="navbar__link" data-nav="skills">Skills</a></li>
+        <li><a href="./projects.html" class="navbar__link" data-nav="projects">Projects</a></li>
+        <li><a href="./contact.html" class="navbar__link" data-nav="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ==========================================================================
+         SECCIÓN: ABOUT
+         ========================================================================== -->
+    <section class="section section--about">
+      <div class="section__container about">
+
+        <!-- ===== Columna de foto ===== -->
+        <div class="about__media" data-animate>
+          <img src="./src/assets/images/formal.jpg" alt="Andrew Acosta" class="about__photo" />
+        </div>
+
+        <!-- ===== Columna de texto ===== -->
+        <div class="about__content" data-animate>
+          <p class="about__label">ABOUT ME</p>
+
+          <h2 class="about__heading">
+            <span class="text-primary">Curious,</span> Dedicated
+            Software <span class="text-primary">Developer</span>
+          </h2>
+
+          <p class="about__description">
+            I am a 3rd-year Software Development and Management student with a strong
+            interest in building practical, real-world solutions. My current work
+            includes developing a management system for a small business using
+            Yii2 and MySQL, as well as an independent side project: a multiplayer
+            browser game built from scratch. I enjoy understanding how systems work
+            at a deeper level, and I am continuously expanding my skill set across
+            new languages, frameworks, and tools.
+          </p>
+
+          <!-- ===== Checklist de lo que hago ===== -->
+          <ul class="about__checklist">
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              Build backend systems with Symfony and Yii2
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              Develop cross-platform apps with Flutter
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              Design databases and queries in MySQL
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              Containerize and deploy projects with Docker and Dokploy
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              Prototype interfaces in Figma before building them
+            </li>
+            <li>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              Learn new languages and frameworks on my own initiative
+            </li>
+          </ul>
+
+          <!-- ===== Iconos sociales (mismos que en Home) ===== -->
+          <div class="about__socials">
+            <a href="https://github.com/Monitocraft" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="GitHub">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/>
+              </svg>
+            </a>
+            <!--
+            <a href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener noreferrer" class="social-icon" aria-label="LinkedIn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V8h4v1.5A6 6 0 0 1 16 8Z"/>
+                <rect x="2" y="9" width="4" height="12"/>
+                <circle cx="4" cy="4" r="2"/>
+              </svg>
+            </a>
+            -->
+            <a href="andrewsacosta.aa@gmail.com" class="social-icon" aria-label="Email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                <path d="m22 6-10 7L2 6"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>&copy; <span id="year"></span> Andrew Acosta.</p>
+  </footer>
+
+  <script type="module" src="./src/scripts/main.js"></script>
+</body>
+</html>
