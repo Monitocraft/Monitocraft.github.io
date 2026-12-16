@@ -1,7 +1,7 @@
 import { Application } from "pixi.js";
 import { AnimationController } from "./AnimationController.ts";
 import type { ArchiveController } from "./ArchiveController.ts";
-import { Cabinet, cabinetHeight } from "./Cabinet.ts";
+import { Cabinet } from "./Cabinet.ts";
 
 const SLIDE_MS = 280;
 
@@ -12,6 +12,7 @@ export class ArchiveScene {
   private observer?: ResizeObserver;
   private unsubscribe?: () => void;
   private width = 0;
+  private openDrawer: string | null = null;
 
   constructor(
     private readonly host: HTMLElement,
@@ -27,7 +28,7 @@ export class ArchiveScene {
 
     await this.app.init({
       width: this.host.clientWidth,
-      height: cabinetHeight,
+      height: 400, // draw() lo ajusta al alto real
       backgroundAlpha: 0,
       antialias: true,
       autoDensity: true,
@@ -41,7 +42,11 @@ export class ArchiveScene {
     this.draw();
     this.observer = new ResizeObserver(() => this.draw());
     this.observer.observe(this.host);
-    this.unsubscribe = this.controller.subscribe(() => this.animate());
+    this.unsubscribe = this.controller.subscribe(() => {
+      // Solo se anima el deslizamiento si cambió el cajón
+      if (this.openDrawer !== this.controller.openDrawer) this.animate();
+      else this.apply(1, this.drawers().map((drawer) => drawer.progress));
+    });
   }
 
   private draw(): void {
@@ -52,12 +57,14 @@ export class ArchiveScene {
     this.animation.cancel();
     this.controller.busy = false;
     this.app.stage.removeChildren().forEach((child) => child.destroy({ children: true }));
-    this.app.renderer.resize(width, cabinetHeight);
     this.cabinet = new Cabinet(
       width,
       () => this.app.render(),
       (drawer) => this.controller.toggle(drawer),
+      (project) => this.controller.select(project),
     );
+    this.app.renderer.resize(width, this.cabinet.totalHeight);
+    this.openDrawer = this.controller.openDrawer;
     this.app.stage.addChild(this.cabinet);
     this.apply(1, this.drawers().map((drawer) => drawer.progress));
   }
@@ -71,6 +78,9 @@ export class ArchiveScene {
     this.drawers().forEach((drawer, i) => {
       const target = drawer.data.id === this.controller.openDrawer ? 1 : 0;
       drawer.progress = from[i] + (target - from[i]) * t;
+      drawer.folders.forEach((folder) =>
+        folder.setSelected(folder.project.id === this.controller.selected),
+      );
     });
     this.cabinet?.modules.forEach((module) => module.layout());
     this.app.render();
@@ -78,6 +88,7 @@ export class ArchiveScene {
 
   private animate(): void {
     const from = this.drawers().map((drawer) => drawer.progress);
+    this.openDrawer = this.controller.openDrawer;
     this.controller.busy = true;
     this.animation.run(
       SLIDE_MS,

@@ -1,6 +1,6 @@
 import { Container, Graphics } from "pixi.js";
 import type { Department, DrawerId, Project } from "../types/project.ts";
-import { Drawer, DRAWER_SLOT, TRAY } from "./Drawer.ts";
+import { Drawer } from "./Drawer.ts";
 import { label, panel, screw } from "./parts.ts";
 import { colors } from "./theme.ts";
 
@@ -8,13 +8,13 @@ const PAD = 13;
 const HEADER = 72;
 const PLINTH = 34;
 
-// Cajones cerrados más el espacio para abrir uno
-function bayHeight(drawerSlots: number): number {
-  return drawerSlots * DRAWER_SLOT + TRAY;
+export function moduleHeight(bay: number): number {
+  return PAD + HEADER + PAD + bay + PAD + PLINTH;
 }
 
-export function moduleHeight(drawerSlots: number): number {
-  return PAD + HEADER + PAD + bayHeight(drawerSlots) + PAD + PLINTH;
+// Ancho de un cajón según el ancho del módulo
+export function drawerWidth(moduleWidth: number): number {
+  return moduleWidth - PAD * 2 - 36;
 }
 
 export class DepartmentModule extends Container {
@@ -26,15 +26,15 @@ export class DepartmentModule extends Container {
     index: number,
     projects: Project[],
     width: number,
-    drawerSlots: number,
-    onHover: () => void,
+    bay: number,
+    requestRender: () => void,
     onSelect: (drawer: DrawerId) => void,
+    onFolder: (project: string) => void,
   ) {
     super();
-    const height = moduleHeight(drawerSlots);
+    const height = moduleHeight(bay);
     const inner = width - PAD * 2;
     const bayY = this.bayY;
-    const bay = bayHeight(drawerSlots);
 
     const g = new Graphics();
     panel(g, 0, 0, width, height, colors.face);
@@ -78,8 +78,15 @@ export class DepartmentModule extends Container {
     this.addChild(code, name, count, summary);
 
     this.drawers = department.drawers.map((data) => {
-      const files = projects.filter((item) => item.drawer === data.id).length;
-      const drawer = new Drawer(data, files, inner - 36, onHover, () => onSelect(data.id));
+      const files = projects.filter((item) => item.drawer === data.id);
+      const drawer = new Drawer(
+        data,
+        files,
+        drawerWidth(width),
+        requestRender,
+        () => onSelect(data.id),
+        onFolder,
+      );
       drawer.x = PAD + 18;
       return drawer;
     });

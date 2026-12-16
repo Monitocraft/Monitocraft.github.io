@@ -10,6 +10,9 @@ export const colors = {
   metal: 0x74787a,
   text: 0xeef1f3,
   muted: 0xa8acae,
+  folder: 0x3e1d06,
+  folderActive: 0x753400,
+  folderText: 0xffdbc9,
 } as const;
 
 export const fonts = {

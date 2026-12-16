@@ -69,7 +69,8 @@
   cursor: pointer;
 }
 
-.cabinet__controls button[aria-expanded="true"] {
+.cabinet__controls button[aria-expanded="true"],
+.cabinet__controls button[aria-pressed="true"] {
   border-color: var(--color-primary);
   color: var(--color-primary);
 }

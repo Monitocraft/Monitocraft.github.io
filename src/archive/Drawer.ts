@@ -1,34 +1,63 @@
-import { Container, Graphics, type Text } from "pixi.js";
-import type { Drawer as DrawerData } from "../types/project.ts";
+import { Container, Graphics } from "pixi.js";
+import type { Drawer as DrawerData, Project } from "../types/project.ts";
+import { Folder, FOLDER_HEIGHT } from "./Folder.ts";
 import { label, panel, screw } from "./parts.ts";
 import { colors } from "./theme.ts";
 
 export const DRAWER_SLOT = 64;
-export const TRAY = 110; // cuánto sale un cajón abierto
 const FRONT = 56;
+const GAP = 8;
+const SIDE_WALL = 14;
+const MIN_FOLDER = 100;
+const MAX_FOLDER = 180;
+const ROW = FOLDER_HEIGHT + GAP;
+
+function foldersPerRow(size: number): number {
+  return Math.max(1, Math.floor((size - SIDE_WALL * 2 + GAP) / (MIN_FOLDER + GAP)));
+}
+
+// Cuánto debe salir un cajón para mostrar todas sus carpetas
+export function trayHeight(files: number, size: number): number {
+  return Math.ceil(files / foldersPerRow(size)) * ROW + 16;
+}
 
 export class Drawer extends Container {
   progress = 0; // 0 = cerrado, 1 = abierto
+  readonly folders: Folder[];
   private hovered = false;
+  private readonly depth: number;
   private readonly tray = new Graphics();
-  private readonly trayText: Text;
+  private readonly contents = new Container();
+  private readonly clip = new Graphics();
   private readonly front = new Container();
   private readonly face = new Graphics();
-  private readonly title: Text;
+  private readonly title;
 
   constructor(
     readonly data: DrawerData,
-    files: number,
+    projects: Project[],
     private readonly size: number,
-    private readonly onHover: () => void,
+    private readonly requestRender: () => void,
     onSelect: () => void,
+    onFolder: (project: string) => void,
   ) {
     super();
+    const files = projects.length;
     const count = `${files} ${files === 1 ? "FILE" : "FILES"}`;
+    this.depth = trayHeight(files, size);
 
-    this.trayText = label(`${count} IN THIS DRAWER`, 11, colors.muted);
-    this.trayText.anchor.set(0.5);
-    this.trayText.position.set(size / 2, TRAY / 2);
+    const columns = Math.min(foldersPerRow(size), files);
+    const width = Math.min(MAX_FOLDER, (size - SIDE_WALL * 2 - GAP * (columns - 1)) / columns);
+    this.folders = projects.map((project, i) => {
+      const folder = new Folder(project, width, requestRender, () => onFolder(project.id));
+      folder.position.set(
+        SIDE_WALL + (i % columns) * (width + GAP),
+        14 + Math.floor(i / columns) * ROW,
+      );
+      return folder;
+    });
+    this.contents.addChild(...this.folders);
+    this.contents.mask = this.clip; // oculta lo que aún no ha salido
 
     this.title = label(data.label, 14, colors.text, "sans");
     this.title.anchor.set(0, 0.5);
@@ -50,17 +79,17 @@ export class Drawer extends Container {
     this.front.on("pointerover", () => this.setHover(true));
     this.front.on("pointerout", () => this.setHover(false));
 
-    this.addChild(this.tray, this.trayText, this.front);
+    this.addChild(this.tray, this.clip, this.contents, this.front);
     this.update();
   }
 
   get slotHeight(): number {
-    return DRAWER_SLOT + TRAY * this.progress;
+    return DRAWER_SLOT + this.depth * this.progress;
   }
 
   // Redibuja según el avance y el cursor
   update(): void {
-    const depth = TRAY * this.progress;
+    const depth = this.depth * this.progress;
     const open = this.progress > 0.5;
     const active = open || this.hovered;
 
@@ -74,8 +103,9 @@ export class Drawer extends Container {
         this.tray.rect(x + 3, 0, 2, depth).fill(colors.metal);
       }
     }
-    this.trayText.alpha = this.progress;
-    this.trayText.visible = this.progress > 0.05;
+    this.clip.clear().rect(0, 0, this.size, Math.max(depth, 1)).fill(0xffffff);
+    this.contents.visible = this.progress > 0.05;
+    this.contents.interactiveChildren = this.progress === 1;
 
     this.front.y = depth;
     this.front.scale.x = 1 + 0.025 * this.progress;
@@ -98,6 +128,6 @@ export class Drawer extends Container {
   private setHover(hovered: boolean): void {
     this.hovered = hovered;
     this.update();
-    this.onHover();
+    this.requestRender();
   }
 }

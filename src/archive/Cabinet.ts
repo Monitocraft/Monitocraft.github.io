@@ -1,7 +1,8 @@
 import { Container, Graphics } from "pixi.js";
 import { departments, projects } from "../data/projects.ts";
 import type { DrawerId } from "../types/project.ts";
-import { DepartmentModule, moduleHeight } from "./DepartmentModule.ts";
+import { DepartmentModule, drawerWidth, moduleHeight } from "./DepartmentModule.ts";
+import { DRAWER_SLOT, trayHeight } from "./Drawer.ts";
 import { screw } from "./parts.ts";
 import { colors } from "./theme.ts";
 
@@ -12,17 +13,34 @@ const BASE = 13;
 
 // El mueble crece según el departamento con más cajones
 const drawerSlots = Math.max(...departments.map((item) => item.drawers.length));
-
-export const cabinetHeight = HOOD + FRAME * 2 + moduleHeight(drawerSlots) + BASE;
+const allDrawers = departments.flatMap((item) => item.drawers);
 
 export class Cabinet extends Container {
   readonly modules: DepartmentModule[] = [];
+  readonly totalHeight: number;
 
-  constructor(width: number, onHover: () => void, onSelect: (drawer: DrawerId) => void) {
+  constructor(
+    width: number,
+    requestRender: () => void,
+    onSelect: (drawer: DrawerId) => void,
+    onFolder: (project: string) => void,
+  ) {
     super();
     const front = width - SIDE;
-    const body = moduleHeight(drawerSlots) + FRAME * 2;
+    const moduleWidth = (front - FRAME * 3) / departments.length;
+    // Espacio para los cajones cerrados más el que más sale al abrirse
+    const tray = Math.max(
+      ...allDrawers.map((drawer) =>
+        trayHeight(
+          projects.filter((item) => item.drawer === drawer.id).length,
+          drawerWidth(moduleWidth),
+        ),
+      ),
+    );
+    const bay = drawerSlots * DRAWER_SLOT + tray;
+    const body = moduleHeight(bay) + FRAME * 2;
     const bottom = HOOD + body;
+    this.totalHeight = bottom + BASE;
 
     const g = new Graphics();
     // Tapa y lateral en perspectiva
@@ -42,16 +60,16 @@ export class Cabinet extends Container {
     screw(g, front - 4, bottom - 4);
     this.addChild(g);
 
-    const moduleWidth = (front - FRAME * 3) / departments.length;
     departments.forEach((department, index) => {
       const module = new DepartmentModule(
         department,
         index,
         projects.filter((item) => item.category === department.id),
         moduleWidth,
-        drawerSlots,
-        onHover,
+        bay,
+        requestRender,
         onSelect,
+        onFolder,
       );
       module.position.set(FRAME + index * (moduleWidth + FRAME), HOOD + FRAME);
       this.addChild(module);
