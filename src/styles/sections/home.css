@@ -22,16 +22,6 @@
   gap: var(--space-md);
 }
 
-.hero__badge {
-  padding: var(--space-2xs) var(--space-sm);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-xs);
-  background-color: var(--color-surface);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  text-transform: uppercase;
-}
-
 .hero__description {
   max-width: 55ch;
 }
@@ -43,34 +33,17 @@
   padding-top: var(--space-xs);
 }
 
-.schematic {
-  padding: var(--space-md);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg-alt);
-  background-image:
-    linear-gradient(to right, rgb(67 71 73 / 0.22) 1px, transparent 1px),
-    linear-gradient(to bottom, rgb(67 71 73 / 0.22) 1px, transparent 1px);
-  background-size: 21px 21px;
-}
-
-.schematic svg {
+/* Espacio para el GIF, con el mismo marco que la foto */
+.hero__placeholder,
+.hero__media img {
+  display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
 }
 
-.schematic__row {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  font-family: var(--font-mono);
-  font-size: var(--fs-2xs);
-  color: var(--color-text-muted);
-}
-
-.schematic__row--bottom {
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--color-border);
+.hero__placeholder {
+  border: 1px dashed var(--color-border-strong);
 }
 
 /* ---------- About Me ---------- */

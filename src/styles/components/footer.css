@@ -16,12 +16,9 @@ main {
 
 .footer__container {
   padding-block: var(--space-lg);
-  display: grid;
-  gap: var(--space-md);
 }
 
-.footer__top,
-.footer__bottom {
+.footer__top {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
@@ -33,7 +30,8 @@ main {
   gap: var(--space-xs);
   justify-items: start;
   max-width: 24rem;
-  font-size: var(--fs-sm);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
 }
 
 .footer__links {
@@ -51,13 +49,6 @@ main {
 
 .footer__links a:hover {
   color: var(--color-primary);
-}
-
-.footer__bottom {
-  padding-top: var(--space-sm);
-  border-top: 1px solid var(--color-border);
-  font-size: var(--fs-xs);
-  color: var(--color-text-muted);
 }
 
 /* Áreas táctiles de al menos 24px */
