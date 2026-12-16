@@ -1,8 +1,10 @@
 import { ArchiveController } from "../../archive/ArchiveController.ts";
 import type { ArchiveScene } from "../../archive/ArchiveScene.ts";
 import { departments, projects } from "../../data/projects.ts";
+import { initSheet } from "./sheet.ts";
 
 const host = document.querySelector<HTMLElement>("#archive-cabinet");
+const sheet = document.querySelector<HTMLElement>("#folder-sheet");
 const wideScreen = window.matchMedia("(min-width: 760px)");
 let scene: ArchiveScene | null = null;
 let loading = false;
@@ -27,12 +29,13 @@ function createControls(container: HTMLElement): void {
       id: drawer.id,
       button: createButton(drawer.label, () => controller.toggle(drawer.id)),
     }));
-  const folders = projects.map((project) => ({
-    project,
-    button: createButton(`File ${project.ref}: ${project.name}`, () =>
+    const folders = projects.map((project) => {
+    const button = createButton(`File ${project.ref}: ${project.name}`, () =>
       controller.select(project.id),
-    ),
-  }));
+    );
+    button.dataset.project = project.id; // para devolverle el foco
+    return { project, button };
+  });
 
   // Solo se ofrecen las carpetas del cajón abierto
   const sync = (): void => {
@@ -82,5 +85,6 @@ async function update(): Promise<void> {
 }
 
 if (host) createControls(host);
+if (sheet) initSheet(sheet, controller);
 wideScreen.addEventListener("change", () => void update());
 void update();

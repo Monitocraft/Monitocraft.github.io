@@ -74,3 +74,174 @@
   border-color: var(--color-primary);
   color: var(--color-primary);
 }
+
+/* ---------- Ficha del proyecto: la carpeta abierta ---------- */
+.sheet {
+  margin-bottom: var(--space-xl);
+  scroll-margin-top: calc(var(--navbar-height) + var(--space-sm));
+}
+
+.sheet__bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-md);
+}
+
+.sheet__bar button {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  cursor: pointer;
+}
+
+.sheet__bar button:hover {
+  border-color: var(--color-primary);
+}
+
+.sheet__nav {
+  display: flex;
+  gap: var(--space-xs);
+}
+
+.sheet__tab {
+  width: fit-content;
+  padding: var(--space-2xs) var(--space-lg) var(--space-2xs) var(--space-md);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+  background-color: var(--color-folder);
+  color: var(--color-on-folder);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.sheet__folder {
+  display: grid;
+  grid-template-columns: 1fr 2.5fr;
+  padding: var(--space-xs);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) var(--radius-sm);
+  background-color: var(--color-folder);
+  box-shadow: var(--shadow-card);
+  transform-origin: top;
+  animation: folder-open 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet__flap {
+  display: grid;
+  align-content: space-between;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  color: var(--color-on-folder);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.sheet__flap dt {
+  color: var(--color-primary);
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+}
+
+.sheet__paper {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-sm);
+  padding: var(--space-lg);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-paper);
+  color: var(--color-on-paper);
+  animation: paper-out 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet__paper p {
+  max-width: 65ch;
+  color: var(--color-paper-muted);
+}
+
+.sheet__paper h3 {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  color: var(--color-paper-muted);
+}
+
+.sheet__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.sheet__tags li {
+  padding: 2px var(--space-xs);
+  border: 1px solid var(--graphite-200);
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-md);
+  width: 100%;
+  padding-top: var(--space-md);
+  border-top: 1px solid var(--graphite-200);
+}
+
+/* Placa de identificación con remaches */
+.sheet__plate {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  padding: var(--space-sm) var(--space-lg);
+  border: 1px solid var(--graphite-600);
+  border-radius: var(--radius-xs);
+  background:
+    radial-gradient(circle at 8px 50%, var(--graphite-400) 2px, transparent 3px),
+    radial-gradient(circle at calc(100% - 8px) 50%, var(--graphite-400) 2px, transparent 3px),
+    var(--graphite-900);
+  color: var(--graphite-50);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+.sheet__plate:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.sheet__demo {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  text-decoration: underline;
+}
+
+/* El título recibe el foco para que lo anuncie el lector de pantalla */
+.sheet__paper h2:focus {
+  outline: none;
+}
+
+@keyframes folder-open {
+  from {
+    opacity: 0;
+    transform: perspective(900px) rotateX(-14deg) translateY(-13px);
+  }
+}
+
+@keyframes paper-out {
+  from {
+    transform: translateX(-21px);
+  }
+}
+
+/* Sin archivador no hay carpeta que abrir */
+@media (max-width: 759px) {
+  .sheet {
+    display: none;
+  }
+}

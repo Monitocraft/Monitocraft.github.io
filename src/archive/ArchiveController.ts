@@ -15,6 +15,11 @@ export class ArchiveController {
     this.set(this.openDrawer, this.selected === project ? null : project);
   }
 
+  // Abre una carpeta concreta, aunque esté en otro cajón
+  open(drawer: DrawerId, project: string): void {
+    this.set(drawer, project);
+  }
+
   // Primero suelta la carpeta; después cierra el cajón
   close(): void {
     this.set(this.selected ? this.openDrawer : null, null);
