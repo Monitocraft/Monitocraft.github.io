@@ -25,7 +25,6 @@
 
 /* --- Secciones --- */
 @import url("./sections/home.css");
-@import url("./sections/about.css");
 @import url("./sections/skills.css");
 @import url("./sections/projects.css");
 @import url("./sections/contact.css");
