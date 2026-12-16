@@ -23,6 +23,7 @@ function template(project: Project): string {
     : "";
 
   return `
+    <div class="sheet__body">
     <div class="sheet__bar">
       <button type="button" data-action="close">&larr; Return to Cabinet</button>
       <span class="sheet__nav">
@@ -43,11 +44,13 @@ function template(project: Project): string {
         <ul class="sheet__tags">${tags}</ul>
         <div class="sheet__actions">${repository}${demo}</div>
       </article>
+    </div>
     </div>`;
 }
 
-export function initSheet(sheet: HTMLElement, controller: ArchiveController): void {
+export function initSheet(sheet: HTMLDialogElement, controller: ArchiveController): void {
   let current: string | null = null;
+  let fromKeyboard = false;
 
   controller.subscribe(() => {
     if (controller.selected === current) return;
@@ -56,24 +59,29 @@ export function initSheet(sheet: HTMLElement, controller: ArchiveController): vo
     const project = projects.find((item) => item.id === current);
 
     if (!project) {
-      const hadFocus = sheet.contains(document.activeElement);
-      sheet.hidden = true;
+      sheet.close();
       sheet.replaceChildren();
       // El foco vuelve a la carpeta de donde salió la ficha
-      if (hadFocus && previous) {
+      if (fromKeyboard && previous) {
         document.querySelector<HTMLElement>(`[data-project="${previous}"]`)?.focus();
       }
       return;
     }
 
     sheet.innerHTML = template(project);
-    sheet.hidden = false;
+    if (!sheet.open) {
+      fromKeyboard = document.activeElement?.hasAttribute("data-project") ?? false;
+      sheet.showModal(); // bloquea la página de fondo
+    }
     sheet.querySelector<HTMLElement>("h2")?.focus({ preventScroll: true });
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    sheet.scrollIntoView({ block: "nearest", behavior: reduced ? "auto" : "smooth" });
   });
 
   sheet.addEventListener("click", (event) => {
+    // Clic en el fondo oscuro, fuera de la ficha
+    if (event.target === sheet) {
+      controller.close();
+      return;
+    }
     const action = (event.target as HTMLElement).closest("button")?.dataset.action;
     if (!action) return;
     if (action === "close") {
@@ -86,7 +94,16 @@ export function initSheet(sheet: HTMLElement, controller: ArchiveController): vo
     controller.open(target.drawer, target.id);
   });
 
-  sheet.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") controller.close();
+  // Tecla Escape
+  sheet.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    controller.close();
+  });
+
+  // Si el navegador cierra la ventana por su cuenta, se actualiza el estado
+  sheet.addEventListener("close", () => {
+    if (sheet.open || !controller.selected) return;
+    controller.close();
+    if (controller.selected) sheet.showModal(); // un cajón se estaba moviendo
   });
 }

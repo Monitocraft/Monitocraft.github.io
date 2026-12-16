@@ -24,19 +24,37 @@
 
     <section class="section">
       <div class="section__container">
-        <div id="archive-cabinet" class="cabinet" hidden></div>
-        <section id="folder-sheet" class="sheet" aria-labelledby="sheet-title" hidden></section>
-        <div class="archive-bar">
-          <h2>All Projects</h2>
-          <input type="search" id="projects-search" class="archive-bar__search"
-                 placeholder="Search by name, technology or keyword" aria-label="Search projects" />
+        <div id="view-bar" class="view-bar" hidden>
+          <p class="label-tech">Mechanical Archive &middot; 2 Departments</p>
+          <div class="view-bar__actions">
+            <div class="view-bar__toggle" role="group" aria-label="Projects view">
+              <button type="button" data-view="cabinet" aria-pressed="true">Cabinet View</button>
+              <button type="button" data-view="list" aria-pressed="false">All Projects</button>
+            </div>
+            <button type="button" id="close-drawers" class="view-bar__close" disabled>Close Drawers</button>
+          </div>
         </div>
 
-        <ul id="projects-grid" class="archive-list">
-          <!-- project-list -->
-        </ul>
+        <!-- Vista 1: archivador en PixiJS -->
+        <div id="archive-cabinet" class="cabinet" hidden></div>
 
-        <p id="projects-empty" class="archive-empty" role="status" hidden>No projects match your search.</p>
+        <!-- Vista 2: lista de proyectos -->
+        <div id="list-view">
+          <div class="archive-bar">
+            <h2>All Projects</h2>
+            <input type="search" id="projects-search" class="archive-bar__search"
+                   placeholder="Search by name, technology or keyword" aria-label="Search projects" />
+          </div>
+
+          <ul id="projects-grid" class="archive-list">
+            <!-- project-list -->
+          </ul>
+
+          <p id="projects-empty" class="archive-empty" role="status" hidden>No projects match your search.</p>
+        </div>
+
+        <!-- Ficha del proyecto: ventana flotante -->
+        <dialog id="folder-sheet" class="sheet" aria-labelledby="sheet-title"></dialog>
       </div>
     </section>
   </main>

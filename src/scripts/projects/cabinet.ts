@@ -2,13 +2,15 @@ import { ArchiveController } from "../../archive/ArchiveController.ts";
 import type { ArchiveScene } from "../../archive/ArchiveScene.ts";
 import { departments, projects } from "../../data/projects.ts";
 import { initSheet } from "./sheet.ts";
+import { initViews } from "./views.ts";
 
 const host = document.querySelector<HTMLElement>("#archive-cabinet");
-const sheet = document.querySelector<HTMLElement>("#folder-sheet");
+const sheet = document.querySelector<HTMLDialogElement>("#folder-sheet");
 const wideScreen = window.matchMedia("(min-width: 760px)");
 let scene: ArchiveScene | null = null;
 let loading = false;
 const controller = new ArchiveController();
+const views = initViews(controller);
 
 function createButton(text: string, onClick: () => void): HTMLButtonElement {
   const button = document.createElement("button");
@@ -29,7 +31,7 @@ function createControls(container: HTMLElement): void {
       id: drawer.id,
       button: createButton(drawer.label, () => controller.toggle(drawer.id)),
     }));
-    const folders = projects.map((project) => {
+  const folders = projects.map((project) => {
     const button = createButton(`File ${project.ref}: ${project.name}`, () =>
       controller.select(project.id),
     );
@@ -62,22 +64,26 @@ async function update(): Promise<void> {
   if (!host || loading) return;
 
   if (!wideScreen.matches) {
+    if (controller.selected) controller.close(); // cierra la ficha
     scene?.destroy();
     scene = null;
-    host.hidden = true;
+    views.setAvailable(false);
     return;
   }
-  if (scene) return;
+  if (scene) {
+    views.setAvailable(true);
+    return;
+  }
 
   loading = true;
   try {
     const { ArchiveScene } = await import("../../archive/ArchiveScene.ts");
-    host.hidden = false;
+    views.setAvailable(true); // PixiJS necesita medir un contenedor visible
     const next = new ArchiveScene(host, controller);
     await next.init();
     scene = next;
   } catch (error) {
-    host.hidden = true;
+    views.setAvailable(false);
     console.warn("The cabinet could not start. The project list is still available.", error);
   } finally {
     loading = false;

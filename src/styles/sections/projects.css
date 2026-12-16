@@ -77,8 +77,29 @@
 
 /* ---------- Ficha del proyecto: la carpeta abierta ---------- */
 .sheet {
-  margin-bottom: var(--space-xl);
-  scroll-margin-top: calc(var(--navbar-height) + var(--space-sm));
+  width: min(860px, calc(100% - 2 * var(--space-md)));
+  max-height: calc(100dvh - 2 * var(--space-md));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  box-shadow: var(--shadow-card);
+  overflow-y: auto;
+}
+
+.sheet::backdrop {
+  background-color: rgb(0 0 0 / 70%);
+}
+
+.sheet__body {
+  padding: var(--space-md);
+}
+
+/* La página de fondo no se desplaza mientras la ficha está abierta */
+body:has(.sheet[open]) {
+  overflow: hidden;
 }
 
 .sheet__bar {
@@ -221,7 +242,7 @@
   text-decoration: underline;
 }
 
-/* El título recibe el foco para que lo anuncie el lector de pantalla */
+/* El título recibe el foco solo para que lo anuncie el lector de pantalla */
 .sheet__paper h2:focus {
   outline: none;
 }
@@ -239,9 +260,52 @@
   }
 }
 
-/* Sin archivador no hay carpeta que abrir */
-@media (max-width: 759px) {
-  .sheet {
-    display: none;
-  }
+/* ---------- Selector de vista ---------- */
+.view-bar:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+  margin-bottom: var(--space-lg);
+}
+
+.view-bar__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+}
+
+.view-bar__toggle {
+  display: flex;
+  gap: var(--space-2xs);
+  padding: 2px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+}
+
+.view-bar button {
+  padding: var(--space-xs) var(--space-md);
+  border: 1px solid transparent;
+  border-radius: var(--radius-xs);
+  background: none;
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.view-bar button[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.view-bar .view-bar__close {
+  border-color: var(--color-border-strong);
+}
+
+.view-bar button:disabled {
+  opacity: 0.5;
+  cursor: default;
 }
