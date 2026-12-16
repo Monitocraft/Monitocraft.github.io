@@ -1,5 +1,6 @@
 import { Container, Graphics } from "pixi.js";
 import { departments, projects } from "../data/projects.ts";
+import type { DrawerId } from "../types/project.ts";
 import { DepartmentModule, moduleHeight } from "./DepartmentModule.ts";
 import { screw } from "./parts.ts";
 import { colors } from "./theme.ts";
@@ -15,7 +16,9 @@ const drawerSlots = Math.max(...departments.map((item) => item.drawers.length));
 export const cabinetHeight = HOOD + FRAME * 2 + moduleHeight(drawerSlots) + BASE;
 
 export class Cabinet extends Container {
-  constructor(width: number) {
+  readonly modules: DepartmentModule[] = [];
+
+  constructor(width: number, onHover: () => void, onSelect: (drawer: DrawerId) => void) {
     super();
     const front = width - SIDE;
     const body = moduleHeight(drawerSlots) + FRAME * 2;
@@ -41,10 +44,18 @@ export class Cabinet extends Container {
 
     const moduleWidth = (front - FRAME * 3) / departments.length;
     departments.forEach((department, index) => {
-      const files = projects.filter((item) => item.category === department.id).length;
-      const module = new DepartmentModule(department, index, files, moduleWidth, drawerSlots);
+      const module = new DepartmentModule(
+        department,
+        index,
+        projects.filter((item) => item.category === department.id),
+        moduleWidth,
+        drawerSlots,
+        onHover,
+        onSelect,
+      );
       module.position.set(FRAME + index * (moduleWidth + FRAME), HOOD + FRAME);
       this.addChild(module);
+      this.modules.push(module);
     });
   }
 }

@@ -1,30 +1,40 @@
 import { Container, Graphics } from "pixi.js";
-import type { Department } from "../types/project.ts";
+import type { Department, DrawerId, Project } from "../types/project.ts";
+import { Drawer, DRAWER_SLOT, TRAY } from "./Drawer.ts";
 import { label, panel, screw } from "./parts.ts";
 import { colors } from "./theme.ts";
 
 const PAD = 13;
 const HEADER = 72;
 const PLINTH = 34;
-const SLOT = 64; // alto reservado por cajón
+
+// Cajones cerrados más el espacio para abrir uno
+function bayHeight(drawerSlots: number): number {
+  return drawerSlots * DRAWER_SLOT + TRAY;
+}
 
 export function moduleHeight(drawerSlots: number): number {
-  return PAD + HEADER + PAD + drawerSlots * SLOT + PAD + PLINTH;
+  return PAD + HEADER + PAD + bayHeight(drawerSlots) + PAD + PLINTH;
 }
 
 export class DepartmentModule extends Container {
+  readonly drawers: Drawer[];
+  private readonly bayY = PAD + HEADER + PAD;
+
   constructor(
     department: Department,
     index: number,
-    files: number,
+    projects: Project[],
     width: number,
     drawerSlots: number,
+    onHover: () => void,
+    onSelect: (drawer: DrawerId) => void,
   ) {
     super();
     const height = moduleHeight(drawerSlots);
     const inner = width - PAD * 2;
-    const bayY = PAD + HEADER + PAD;
-    const bayHeight = drawerSlots * SLOT;
+    const bayY = this.bayY;
+    const bay = bayHeight(drawerSlots);
 
     const g = new Graphics();
     panel(g, 0, 0, width, height, colors.face);
@@ -40,14 +50,14 @@ export class DepartmentModule extends Container {
     screw(g, PAD + inner - 9, PAD + 9);
     screw(g, PAD + 9, PAD + HEADER - 9);
     screw(g, PAD + inner - 9, PAD + HEADER - 9);
-    g.circle(PAD + inner - 24, PAD + HEADER / 2, 4).fill(colors.orange);
+    g.circle(PAD + inner - 24, PAD + 21, 4).fill(colors.orange);
 
-    // Hueco con los rieles donde irán los cajones
-    g.rect(PAD, bayY, inner, bayHeight).fill(colors.recess);
+    // Hueco con los rieles de los cajones
+    g.rect(PAD, bayY, inner, bay).fill(colors.recess);
     g.rect(PAD, bayY, inner, 5).fill({ color: colors.edgeDark, alpha: 0.9 });
     for (const x of [PAD + 8, PAD + inner - 12]) {
-      g.rect(x, bayY + 8, 4, bayHeight - 16).fill(colors.edgeLight);
-      for (let y = bayY + 16; y < bayY + bayHeight - 12; y += 16) {
+      g.rect(x, bayY + 8, 4, bay - 16).fill(colors.edgeLight);
+      for (let y = bayY + 16; y < bayY + bay - 12; y += 16) {
         g.circle(x + 2, y, 1).fill(colors.edgeDark);
       }
     }
@@ -59,12 +69,31 @@ export class DepartmentModule extends Container {
     code.position.set(PAD + 21, PAD + 16);
     const name = label(department.label.toUpperCase(), 18, colors.text, "sans");
     name.position.set(PAD + 21, PAD + 36);
-    const count = label(`${files} FILES`, 11, colors.muted);
+    const count = label(`${projects.length} FILES`, 11, colors.muted);
     count.anchor.set(1, 0.5);
     count.position.set(PAD + inner - 36, PAD + 21);
-    const drawers = label(`ARCHIVE · ${department.drawers.length} DRAWERS`, 11, colors.muted);
-    drawers.anchor.set(0, 0.5);
-    drawers.position.set(PAD, height - PLINTH / 2);
-    this.addChild(code, name, count, drawers);
+    const summary = label(`ARCHIVE · ${department.drawers.length} DRAWERS`, 11, colors.muted);
+    summary.anchor.set(0, 0.5);
+    summary.position.set(PAD, height - PLINTH / 2);
+    this.addChild(code, name, count, summary);
+
+    this.drawers = department.drawers.map((data) => {
+      const files = projects.filter((item) => item.drawer === data.id).length;
+      const drawer = new Drawer(data, files, inner - 36, onHover, () => onSelect(data.id));
+      drawer.x = PAD + 18;
+      return drawer;
+    });
+    this.addChild(...this.drawers);
+    this.layout();
+  }
+
+  // Al abrirse un cajón, empuja hacia abajo los siguientes
+  layout(): void {
+    let y = this.bayY + 4;
+    for (const drawer of this.drawers) {
+      drawer.update();
+      drawer.y = y;
+      y += drawer.slotHeight;
+    }
   }
 }

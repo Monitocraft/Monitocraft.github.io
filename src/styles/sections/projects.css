@@ -40,3 +40,36 @@
 .cabinet {
   margin-bottom: var(--space-xl);
 }
+
+/* Botones de teclado: ocultos hasta que reciben el foco */
+.cabinet__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+  height: 1px;
+  overflow: hidden;
+  opacity: 0;
+}
+
+.cabinet__controls:focus-within {
+  height: auto;
+  margin-bottom: var(--space-sm);
+  overflow: visible;
+  opacity: 1;
+}
+
+.cabinet__controls button {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  cursor: pointer;
+}
+
+.cabinet__controls button[aria-expanded="true"] {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
