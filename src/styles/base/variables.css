@@ -1,57 +1,75 @@
-/* ==========================================================================
-   VARIABLES
-   Toda tu identidad visual vive aquí. Si quieres cambiar el color principal
-   del sitio o la tipografía, este es el único archivo que debes tocar.
-   ========================================================================== */
-
+/* Design System de Monitocraft (Stitch) */
 :root {
-  /* --- Colores: paleta principal ---
-     Cambia estos valores para redefinir todo el esquema de color del sitio */
-  --color-bg: #0d1117;
-  --color-bg-alt: #161b22;
-  --color-text: #e6edf3;
-  --color-text-muted: #8b949e;
-  --color-primary: #58a6ff;
-  --color-primary-hover: #79c0ff;
-  --color-accent: #3fb950;
-  --color-border: #30363d;
+  /* Naranja quemado */
+  --orange-50: #ffede5;  --orange-100: #ffdbc9; --orange-200: #ffb68c;
+  --orange-300: #f9904d; --orange-400: #e88340; --orange-500: #d97736;
+  --orange-600: #b95e1e; --orange-700: #994703; --orange-800: #753400;
+  --orange-900: #421a00; --orange-950: #220a00;
 
-  /* --- Tipografía ---
-     font-family con fallback por si la fuente principal no carga */
-  --font-primary: "Inter", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "Fira Code", "Consolas", monospace;
+  /* Grafito */
+  --graphite-50: #eef1f3;  --graphite-100: #e0e3e5; --graphite-200: #c4c7c9;
+  --graphite-300: #a8acae; --graphite-400: #8e9193; --graphite-500: #74787a;
+  --graphite-600: #5b5f61; --graphite-700: #434749; --graphite-800: #2d3133;
+  --graphite-900: #202426; --graphite-950: #141719;
 
-  /* Escala de tamaños de texto */
-  --fs-xs: 0.75rem;
-  --fs-sm: 0.875rem;
-  --fs-base: 1rem;
-  --fs-lg: 1.25rem;
-  --fs-xl: 1.75rem;
-  --fs-2xl: 2.5rem;
-  --fs-3xl: 3.5rem;
+  /* Colores según su uso */
+  --color-bg: var(--graphite-950);
+  --color-bg-alt: #1a1e20;
+  --color-surface: var(--graphite-900);
+  --color-surface-high: #292e31;
+  --color-surface-highest: #343a3d;
+  --color-text: var(--graphite-50);
+  --color-text-muted: var(--graphite-300);
+  --color-placeholder: var(--graphite-400);
+  --color-primary: var(--orange-500);
+  --color-primary-hover: var(--orange-400);
+  --color-on-primary: var(--graphite-950);
+  --color-border: var(--graphite-800);
+  --color-border-strong: var(--graphite-700);
+  --color-paper: #f6f3ee;
+  --color-on-paper: #181c1e;
+  --color-paper-muted: var(--graphite-600);
+  --color-folder: #3e1d06;
+  --color-on-folder: var(--orange-100);
+  --color-success: #4ade80;
+  --color-error: #ff5449;
 
-  /* --- Espaciados ---
-     Usa estas variables en vez de valores sueltos (ej: padding: var(--space-md))
-     para mantener consistencia en todo el sitio */
-  --space-xs: 0.5rem;
-  --space-sm: 1rem;
-  --space-md: 1.5rem;
-  --space-lg: 2.5rem;
-  --space-xl: 4rem;
-  --space-2xl: 6rem;
+  /* Tipografía */
+  --font-display: "Alatsi", sans-serif;
+  --font-primary: "Instrument Sans", system-ui, sans-serif;
+  --font-mono: "Source Code Pro", Consolas, monospace;
 
-  /* --- Bordes y sombras --- */
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --shadow-card: 0 4px 12px rgba(0, 0, 0, 0.3);
+  --fs-2xs: 0.6875rem; /* 11px */
+  --fs-xs: 0.75rem;    /* 12px */
+  --fs-sm: 0.875rem;   /* 14px */
+  --fs-base: 1rem;     /* 16px */
+  --fs-lg: 1.25rem;    /* 20px */
+  --fs-xl: 1.5rem;     /* 24px */
+  --fs-2xl: 2.125rem;  /* 34px */
+  --fs-3xl: 3rem;      /* 48px */
 
-  /* --- Transiciones ---
-     Un solo valor para que todas las animaciones se sientan consistentes */
-  --transition-fast: 0.2s ease;
-  --transition-base: 0.35s ease;
+  /* Espaciado Fibonacci */
+  --space-2xs: 5px;
+  --space-xs: 8px;
+  --space-sm: 13px;
+  --space-md: 21px;
+  --space-lg: 34px;
+  --space-xl: 55px;
+  --space-2xl: 89px;
+  --space-3xl: 144px;
 
-  /* --- Layout --- */
-  --max-width: 1100px;
-  --navbar-height: 70px;
+  /* Bordes y sombras */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 8px;
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 0.3);
+
+  /* Movimiento mecánico */
+  --transition-fast: 120ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 280ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Layout */
+  --max-width: 1200px;
+  --navbar-height: 68px;
 }

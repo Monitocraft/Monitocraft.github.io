@@ -12,37 +12,65 @@ body {
 }
 
 h1,
-h2,
-h3,
-h4 {
-  font-weight: 700;
-  line-height: 1.2;
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400; /* Alatsi solo tiene peso 400 */
+  text-wrap: balance;
 }
 
 h1 {
   font-size: var(--fs-3xl);
+  line-height: 1.1;
+  letter-spacing: -0.5px;
 }
 
 h2 {
   font-size: var(--fs-2xl);
+  line-height: 1.18;
+  letter-spacing: -0.25px;
+}
+
+h3,
+h4 {
+  font-weight: 600;
+  line-height: 1.3;
 }
 
 h3 {
-  font-size: var(--fs-xl);
+  font-size: var(--fs-lg);
 }
 
 p {
   color: var(--color-text-muted);
-  line-height: 1.7;
+  line-height: 1.625;
+  text-wrap: pretty;
 }
 
-/* Texto usado para código, tags de tecnologías, etc. */
 code,
 .mono {
   font-family: var(--font-mono);
 }
 
-/* Utilidad para resaltar texto con el color de acento */
+/* Etiqueta técnica: "01 · PROFILE" */
+.label-tech {
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+
 .text-primary {
   color: var(--color-primary);
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2rem;
+  }
+
+  h2 {
+    font-size: 1.625rem;
+  }
 }

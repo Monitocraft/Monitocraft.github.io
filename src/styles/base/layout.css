@@ -6,11 +6,17 @@
    ========================================================================== */
 
 .section {
-  padding: var(--space-2xl) var(--space-md);
+  padding: var(--space-2xl) var(--space-lg);
   scroll-margin-top: var(--navbar-height);
 }
 
 .section__container {
-  max-width: var(--max-width);
+  max-width: calc(var(--max-width) - 2 * var(--space-lg));
   margin: 0 auto;
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: var(--space-xl) var(--space-md);
+  }
 }

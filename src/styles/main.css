@@ -7,6 +7,9 @@
    3. Secciones (estilos específicos de cada sección de la página)
    ========================================================================== */
 
+/* --- Fuentes del Design System --- */
+@import url("https://fonts.googleapis.com/css2?family=Alatsi&family=Instrument+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap");
+
 /* --- Base --- */
 @import url("./base/reset.css");
 @import url("./base/variables.css");
