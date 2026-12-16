@@ -12,6 +12,7 @@ function sharedLayout(): Plugin {
       handler: (html) =>
         html
           .replace("<!-- header -->", header)
+          .replace("<main>", '<main id="content" tabindex="-1">')
           .replace("<!-- footer -->", footer)
           .replace("<!-- project-list -->", projectList),
     },

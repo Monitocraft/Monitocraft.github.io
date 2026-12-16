@@ -1,6 +1,7 @@
 import { logo } from "./logo.ts";
 
 export const header = `
+<a href="#content" class="skip-link">Skip to content</a>
 <header class="navbar">
   <div class="navbar__container">
     <a href="/index.html" class="brand">${logo}</a>

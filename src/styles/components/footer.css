@@ -59,3 +59,10 @@ main {
   font-size: var(--fs-xs);
   color: var(--color-text-muted);
 }
+
+/* Áreas táctiles de al menos 24px */
+.footer__links a,
+.link-action {
+  display: inline-block;
+  padding-block: var(--space-2xs);
+}
