@@ -1,90 +1,53 @@
-/* ==========================================================================
-   PROJECT CARD
-   Tarjeta individual de proyecto dentro del grid de Projects.
-   Generada dinámicamente por render-projects.js, este archivo solo
-   define el estilo visual.
-   ========================================================================== */
-
+/* Ficha de archivo: vista "All Projects" y respaldo del archivador */
 .project-card {
-  background-color: var(--color-bg-alt);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-md);
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
-}
-
-/* Fade-in al entrar en pantalla (ver animations.js). Se separa del hover
-   de arriba porque usa su propio timing con delay escalonado (--reveal-delay). */
-.js-ready .project-card {
-  opacity: 0;
-  transition: opacity 0.5s ease var(--reveal-delay, 0s);
-}
-
-.js-ready .project-card.is-visible {
-  opacity: 1;
-}
-
-.project-card:hover {
-  border-color: var(--color-primary);
-  transform: translateY(-4px);
-}
-
-.project-card__link {
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: var(--space-md);
-}
-
-.project-card__header {
-  display: flex;
   align-items: flex-start;
-  justify-content: space-between;
-  gap: var(--space-xs);
-  margin-bottom: var(--space-xs);
-}
-
-.project-card__name {
-  font-size: var(--fs-lg);
-  word-break: break-word;
-}
-
-.project-card__language {
-  flex-shrink: 0;
-  font-size: var(--fs-xs);
-  font-weight: 600;
-  color: var(--color-primary);
-  border: 1px solid var(--color-primary);
+  gap: var(--space-sm);
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-left: 3px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
-  padding: 0.15rem 0.5rem;
+  background-color: var(--color-surface);
+  font-size: var(--fs-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.project-card:hover,
+.project-card:focus-within {
+  border-left-color: var(--color-primary);
 }
 
 .project-card__description {
   flex: 1;
-  font-size: var(--fs-sm);
-  margin-bottom: var(--space-md);
-
-  /* Trunca la descripción a 3 líneas para que todas las tarjetas midan igual */
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
-.project-card__footer {
+.project-card__tags {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  font-size: var(--fs-xs);
-  color: var(--color-text-muted);
+  flex-wrap: wrap;
+  gap: var(--space-xs);
 }
 
-.project-card__stars {
-  display: flex;
-  align-items: center;
-  gap: 0.25rem;
+.project-card__tags li {
+  padding: 2px var(--space-xs);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-alt);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
 }
 
-.project-card__cta {
-  font-weight: 600;
+/* Placa metálica de identificación */
+.project-card__repo {
+  padding: var(--space-xs) var(--space-sm);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg);
+  font-family: var(--font-mono);
+  font-size: var(--fs-2xs);
+}
+
+.project-card__repo:hover {
+  border-color: var(--color-primary);
   color: var(--color-primary);
 }

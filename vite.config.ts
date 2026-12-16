@@ -1,15 +1,19 @@
 import { defineConfig, type Plugin } from "vite";
 import { header } from "./src/partials/header.ts";
 import { footer } from "./src/partials/footer.ts";
+import { projectList } from "./src/partials/project-list.ts";
 
-// Inserta el menú y el footer en cada HTML
+// Inserta los bloques compartidos en cada HTML
 function sharedLayout(): Plugin {
   return {
     name: "shared-layout",
     transformIndexHtml: {
       order: "pre",
       handler: (html) =>
-        html.replace("<!-- header -->", header).replace("<!-- footer -->", footer),
+        html
+          .replace("<!-- header -->", header)
+          .replace("<!-- footer -->", footer)
+          .replace("<!-- project-list -->", projectList),
     },
   };
 }
