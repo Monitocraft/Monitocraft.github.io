@@ -6,11 +6,13 @@
    y comparándolo con el data-nav de cada link.
    ========================================================================== */
 
+// Marca en el menú la página actual
 export function initNavigation() {
   const currentPage = document.body.dataset.page;
-  const navLinks = document.querySelectorAll(".navbar__link");
 
-  navLinks.forEach((link) => {
-    link.classList.toggle("is-active", link.dataset.nav === currentPage);
+  document.querySelectorAll(".navbar__link").forEach((link) => {
+    const isActive = link.dataset.nav === currentPage;
+    link.classList.toggle("is-active", isActive);
+    if (isActive) link.setAttribute("aria-current", "page");
   });
 }
