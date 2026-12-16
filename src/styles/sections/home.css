@@ -183,3 +183,121 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* ---------- Encabezados de sección ---------- */
+.heading {
+  display: grid;
+  gap: var(--space-xs);
+  margin-bottom: var(--space-lg);
+}
+
+.heading--row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.link-action {
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-primary);
+}
+
+.link-action:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Habilidades ---------- */
+.section--skills {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.skills {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-md);
+}
+
+.skills__group {
+  padding: var(--space-md);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+}
+
+.skills__group--wide {
+  grid-column: span 2;
+}
+
+.skills__group h3 {
+  padding-bottom: var(--space-xs);
+  margin-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--color-border);
+  font-size: var(--fs-base);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-xs);
+}
+
+.tags li {
+  padding: var(--space-2xs) var(--space-sm);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xs);
+  background-color: var(--color-bg-alt);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+}
+
+/* ---------- Proyectos destacados ---------- */
+.section--selected {
+  border-bottom: 1px solid var(--color-border);
+  background-color: var(--color-bg-alt);
+}
+
+.selected {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-md);
+}
+
+.selected__item {
+  display: grid;
+  align-content: start;
+  gap: var(--space-xs);
+  padding: var(--space-lg);
+  border: 1px solid var(--color-border);
+  border-top: 2px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  font-size: var(--fs-sm);
+  transition: border-color var(--transition-fast);
+}
+
+.selected__item:hover,
+.selected__item:focus-visible {
+  border-color: var(--color-primary);
+}
+
+/* ---------- Invitación de contacto ---------- */
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-md);
+}
+
+@media (max-width: 900px) {
+  .skills,
+  .selected {
+    grid-template-columns: 1fr;
+  }
+
+  .skills__group--wide {
+    grid-column: auto;
+  }
+}
