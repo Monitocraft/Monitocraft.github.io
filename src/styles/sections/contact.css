@@ -16,13 +16,6 @@
   font-size: var(--fs-sm);
 }
 
-.contact {
-  display: grid;
-  grid-template-columns: 7fr 5fr;
-  align-items: start;
-  gap: var(--space-xl);
-}
-
 .panel {
   padding: var(--space-md);
   border: 1px solid var(--color-border);
@@ -30,81 +23,13 @@
   background-color: var(--color-surface);
 }
 
-.contact__form {
-  display: grid;
-  justify-items: start;
-  gap: var(--space-md);
-  padding: var(--space-lg);
-}
-
-.contact__row,
-.contact__form .field {
-  width: 100%;
-}
-
-.contact__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  align-items: start;
-  gap: var(--space-md);
-}
-
-.field {
-  display: grid;
-  gap: var(--space-xs);
-  font-size: var(--fs-xs);
-}
-
-.field input,
-.field textarea {
-  width: 100%;
-  padding: var(--space-sm);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  background-color: var(--color-bg);
-  color: var(--color-text);
-  font-size: var(--fs-sm);
-}
-
-.field textarea {
-  resize: vertical;
-}
-
-.field input:focus,
-.field textarea:focus {
-  border-color: var(--color-primary);
-}
-
-.field [aria-invalid="true"] {
-  border-color: var(--color-error);
-}
-
-.field__error {
-  color: var(--color-error);
-}
-
-.field__error:empty,
-.contact__status:empty {
-  display: none;
-}
-
-.contact__note,
-.contact__status {
-  font-size: var(--fs-xs);
-}
-
-.contact__status {
-  color: var(--color-text);
-}
-
-.contact__status a {
-  color: var(--color-primary);
-  text-decoration: underline;
-}
-
+/* Dos recuadros centrados */
 .contact__channels {
   display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-md);
+  max-width: 800px;
+  margin-inline: auto;
 }
 
 .contact__channels .panel {
@@ -120,6 +45,7 @@
 }
 
 .contact__address {
+  align-self: end;
   padding-top: var(--space-sm);
   border-top: 1px solid var(--color-border);
   font-family: var(--font-mono);
@@ -131,18 +57,8 @@
   text-decoration: underline;
 }
 
-@media (max-width: 900px) {
-  .contact {
+@media (max-width: 640px) {
+  .contact__channels {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 520px) {
-  .contact__row {
-    grid-template-columns: 1fr;
-  }
-
-  .contact__form {
-    padding: var(--space-md);
   }
 }
